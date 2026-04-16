@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EXIF Results</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="content-box">
+
+    <h1>EXIF Metadata</h1>
+
+    {% if metadata.error %}
+        <p>{{ metadata.error }}</p>
+    {% else %}
+       {% for section, items in metadata.items() %}
+            {% if items %}
+                <h2>{{ section }}</h2>
+                <ul>
+                    {% for key, value in items.items() %}
+                        <li><strong>{{ key }}:</strong> {{ value }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endfor %} 
+
+    {% endif %}
+    
+    <br><br>
+    <a href="/">Upload another image</a>
+
+    </div>
+
+</body>
+</html>

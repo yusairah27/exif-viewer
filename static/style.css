@@ -1,0 +1,38 @@
+body {
+    background: url("/static/images/background.png") no-repeat center center fixed;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.content-box {
+    background: rgba(0, 0, 0, 0.55);   /* dark transparent layer */
+    backdrop-filter: blur(6px);        /* glass effect */
+    -webkit-backdrop-filter: blur(6px);
+    padding: 30px;
+    border-radius: 15px;
+    width: 60%;
+    margin: 60px 0 0 60px;
+    color: #f0f0f0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    text-align: left;                  /* makes lists easier to read */
+}
+
+/*
+The upload box is smaller and positioned to the left to allow the moon image to be visible
+*/
+.upload-box {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 30px;
+    border-radius: 15px;
+    width: 40%;              /* smaller so the moon is visible */
+    margin: 60px 0 0 60px;   /* pushes it to the left */
+    color: #f0f0f0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    text-align: left;
+}
