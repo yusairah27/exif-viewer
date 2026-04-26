@@ -1,0 +1,139 @@
+body {
+    background: url("/static/images/background.png") no-repeat center center fixed;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.content-box,
+.upload-box {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 30px;
+    border-radius: 15px;
+    color: #f0f0f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    text-align: left;
+}
+
+.content-box {
+    width: 65%;
+    margin: 40px 0 40px 60px;
+}
+
+.upload-box {
+    width: 40%;
+    margin: 60px 0 0 60px;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+form input[type="file"] {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+button,
+.btn-link {
+    background: #4da6ff;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+button:hover,
+.btn-link:hover {
+    background: #2f8ae5;
+}
+
+a {
+    color: #9fd3ff;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.notice {
+    background: rgba(255, 255, 255, 0.08);
+    border-left: 4px solid #4da6ff;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+.error-box {
+    background: rgba(255, 80, 80, 0.15);
+    border-left: 4px solid #ff6666;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+.key-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.key-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.key-item {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.key-item strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #9fd3ff;
+}
+
+.actions {
+    margin-top: 25px;
+}
+
+.small-text {
+    font-size: 14px;
+    color: #d8d8d8;
+}
+
+.section-box {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 900px) {
+    .content-box,
+    .upload-box {
+        width: 85%;
+        margin: 30px auto;
+    }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EXIF Viewer - Upload</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="upload-box">
+        <h1>Upload an Image</h1>
+
+        <p class="small-text">
+            Upload a JPEG, JPG, or PNG image to extract and view its EXIF metadata.
+        </p>
+
+        <div class="notice">
+            <strong>What this app shows:</strong>
+            <ul>
+                <li>Camera information</li>
+                <li>Image details</li>
+                <li>Exposure settings</li>
+                <li>Date and time</li>
+                <li>GPS data if available</li>
+            </ul>
+        </div>
+
+        {% if error %}
+            <div class="error-box">
+                <strong>Error:</strong> {{ error }}
+            </div>
+        {% endif %}
+
+        <form action="/extract" method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept=".jpg,.jpeg,.png" required>
+            <br>
+            <button type="submit">Extract EXIF</button>
+        </form>
+
+        <p class="small-text">
+            Maximum file size: 5MB
+        </p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EXIF Results</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="content-box">
+        <h1>EXIF Metadata Results</h1>
+
+        {% if filename %}
+            <p><strong>File:</strong> {{ filename }}</p>
+        {% endif %}
+
+        {% if metadata.error %}
+            <div class="error-box">
+                <strong>Error:</strong> {{ metadata.error }}
+            </div>
+        {% else %}
+
+            <div class="key-box">
+                <h2>Key Metadata</h2>
+                <div class="key-grid">
+                    <div class="key-item">
+                        <strong>Camera Model</strong>
+                        {{ key_metadata.camera_model }}
+                    </div>
+                    <div class="key-item">
+                        <strong>Date Taken</strong>
+                        {{ key_metadata.date_taken }}
+                    </div>
+                    <div class="key-item">
+                        <strong>Exposure</strong>
+                        {{ key_metadata.exposure }}
+                    </div>
+                    <div class="key-item">
+                        <strong>ISO</strong>
+                        {{ key_metadata.iso }}
+                    </div>
+                    <div class="key-item">
+                        <strong>Aperture</strong>
+                        {{ key_metadata.aperture }}
+                    </div>
+                    <div class="key-item">
+                        <strong>Geolocation</strong>
+                        {{ key_metadata.geolocation }}
+                    </div>
+                </div>
+            </div>
+
+            {% for section, items in metadata.items() %}
+                {% if section != "error" and items %}
+                    <div class="section-box">
+                        <h2>{{ section }}</h2>
+                        <ul>
+                            {% for key, value in items.items() %}
+                                {% if key == "GoogleMapsURL" %}
+                                    <li>
+                                        <strong>{{ key }}:</strong>
+                                        <a href="{{ value }}" target="_blank">Open in Google Maps</a>
+                                    </li>
+                                {% else %}
+                                    <li><strong>{{ key }}:</strong> {{ value }}</li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <div class="actions">
+                <a class="btn-link" href="/download/json">Download JSON</a>
+                <a class="btn-link" href="/download/text">Download TXT</a>
+            </div>
+
+        {% endif %}
+
+        <div class="actions">
+            <a href="/">Upload another image</a>
+        </div>
+    </div>
+
+</body>
+</html>
